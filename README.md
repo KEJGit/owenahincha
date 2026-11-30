@@ -2,6 +2,20 @@
 
 A dependency-free static guide to Owenahincha and the surrounding West Cork coast. Serve the directory with any static web host. For a local preview, run `python3 -m http.server 8000` and visit `http://localhost:8000`.
 
+## Docker
+
+With Docker Engine and the Docker Compose plugin installed, run:
+
+```sh
+docker compose up --build -d
+```
+
+Visit `http://localhost:8080`. Nginx serves the site and Docker checks its health every 30 seconds. Use `docker compose ps` to check status, `docker compose logs web` to view logs, and `docker compose down` to stop and remove the container.
+
+To use a different host port, run `PORT=8081 docker compose up --build -d`. Only the website files are included in the image. After changing site content or AdSense configuration, rerun `docker compose up --build -d` to rebuild and deploy the changes.
+
+The published port is bound to localhost. For production on `owenahincha.ie`, configure your host's HTTPS reverse proxy to forward to `127.0.0.1:8080`, obtain a TLS certificate, and point the domain's DNS records at that host. This Docker setup does not configure DNS or certificates.
+
 The photographs are served from Killian Jackson Photography and link to the original photo or gallery. Advertising enquiries go to the publicly listed photography contact address; update the email link in `index.html` if you prefer a dedicated address.
 
 ## Google advertising
