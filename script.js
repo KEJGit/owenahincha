@@ -24,7 +24,7 @@ const adContainer = document.querySelector("#google-ad");
 const adPlaceholder = document.querySelector("#ad-placeholder");
 const consentKey = "owenahincha-google-ads";
 
-if (ads && /^ca-pub-\d+$/.test(ads.publisherId) && /^\d+$/.test(ads.slotId)) {
+if (ads && /^ca-pub-\d+$/.test(ads.publisherId)) {
   adControls.hidden = false;
   let allowed = false;
   try {
@@ -37,11 +37,14 @@ if (ads && /^ca-pub-\d+$/.test(ads.publisherId) && /^\d+$/.test(ads.slotId)) {
     adButton.textContent = allowed ? "Withdraw Google ads permission" : "Allow Google ads";
     if (!allowed) return;
 
-    adPlaceholder.hidden = true;
-    adContainer.hidden = false;
-    const slot = adContainer.querySelector(".adsbygoogle");
-    slot.dataset.adClient = ads.publisherId;
-    slot.dataset.adSlot = ads.slotId;
+    const hasManualSlot = /^\d+$/.test(ads.slotId);
+    if (hasManualSlot) {
+      adPlaceholder.hidden = true;
+      adContainer.hidden = false;
+      const slot = adContainer.querySelector(".adsbygoogle");
+      slot.dataset.adClient = ads.publisherId;
+      slot.dataset.adSlot = ads.slotId;
+    }
     const script = document.createElement("script");
     script.async = true;
     script.crossOrigin = "anonymous";
@@ -50,7 +53,9 @@ if (ads && /^ca-pub-\d+$/.test(ads.publisherId) && /^\d+$/.test(ads.slotId)) {
       adStatus.textContent = "Google ads could not be loaded.";
     };
     document.head.appendChild(script);
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    if (hasManualSlot) {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
   };
 
   adButton.addEventListener("click", () => {

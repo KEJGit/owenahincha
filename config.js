@@ -1,5 +1,5 @@
-// Add your AdSense identifiers after approval and CMP setup; see README.md.
+// Enable Auto ads in AdSense; optionally set a manual slot ID. See README.md for CMP setup.
 window.owenahinchaAds = {
-  publisherId: "",
+  publisherId: "ca-pub-3901336485220405",
   slotId: ""
 };
